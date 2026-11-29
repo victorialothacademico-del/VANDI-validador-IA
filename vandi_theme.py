@@ -1,5 +1,5 @@
-"""Identidade visual da VANDI — Validador Automatizado de Documentação
-para Incorporação de Redes de Distribuição.
+"""Identidade visual da VANDI — Verificação Automatizada Neuro-simbólica de
+Documentos para Incorporação de Redes de Distribuição.
 
 Uso no app.py:
     from vandi_theme import aplicar_tema, cabecalho, etapas, FAVICON
@@ -152,7 +152,7 @@ def cabecalho(area: str | None = None):
             {logo}
             <div class="vandi-sep"></div>
             <div class="vandi-titulo">
-                <b>Validador Automatizado de Documentação<br>para Incorporação de Redes de Distribuição</b>
+                <b>Verificação Automatizada Neuro-simbólica de Documentos<br>para Incorporação de Redes de Distribuição</b>
             </div>
             {chip}
         </div>
