@@ -1,5 +1,3 @@
-"""Motor de análise do NEXO REDES, extraído e adaptado do notebook TCC2.
-
 Requer GEMINI_API_KEY no ambiente. As regras e prazos devem ser homologados
 com a versão vigente da norma antes de uso operacional.
 """
@@ -18,13 +16,7 @@ from google.genai import errors as genai_errors
 # ============================================================
 # CONFIGURAÇÃO DO MODELO
 # ============================================================
-# ATENÇÃO — DIAGNÓSTICO DOS TESTES: "gemini-2.5-flash-lite" é o modelo mais
-# fraco da família e é a causa mais provável das alucinações observadas
-# (documentos que existem no PDF e o modelo não achou; datas lidas errado em
-# PDFs grandes/escaneados de 40-120 páginas). Use "gemini-2.5-flash" para a
-# ETAPA DE LEITURA DO PDF (Célula 7C). Para a etapa de DECISÃO (Célula 3, que
-# já trabalha só com texto curto e estruturado, não com o PDF bruto), o
-# flash-lite é aceitável e mais barato.
+
 MODELO_PADRAO = "gemini-2.5-flash"
 MODELO_EXTRACAO_PDF = "gemini-2.5-flash"    # usado na Célula 7C para LER os PDFs (precisa de mais capacidade)
 MODELO_DECISAO = "gemini-2.5-flash-lite"    # usado na Célula 3 para decidir o status a partir do texto já extraído
@@ -988,13 +980,6 @@ from google import genai
 # ============================================================
 # CHUNKING PARA PDFs GRANDES
 # ============================================================
-# PDFs compilados de 60-120 páginas (comum nos casos reais) sofrem do efeito
-# "lost in the middle": o modelo tende a prestar menos atenção ao conteúdo do
-# meio do documento e pode simplesmente não notar que um item do checklist
-# está lá (essa foi a causa mais provável dos casos de teste em que o Projeto
-# Aprovado ou o Orçamento de Conexão "não foram localizados" mas na verdade
-# estavam no PDF). Para reduzir isso, PDFs grandes são divididos em blocos
-# menores de páginas antes de enviar ao Gemini.
 PAGINAS_POR_BLOCO = 25
 
 def _dividir_pdf_em_blocos(caminho_pdf, paginas_por_bloco=PAGINAS_POR_BLOCO):
@@ -1056,9 +1041,6 @@ distribuidora de Orçamento de Conexão/Aprovação de Projeto (que costumam tra
 de Transformadores: XXX kVA") — extraia o valor numérico em kVA. Se houver mais de um
 transformador, informe a soma. Se não encontrar, deixe null (não invente um valor).
 
-=== PASSO 1 (FAÇA ANTES DE ENCAIXAR NO CHECKLIST): TIPO REAL DO DOCUMENTO ===
-Para CADA documento, primeiro leia o TÍTULO/ASSUNTO literal e classifique o campo "tipo_real"
-em exatamente um destes valores, independentemente do checklist:
   PROJETO_ELETRICO_APROVADO | ORCAMENTO_DE_CONEXAO | ART_TRT | NOTA_FISCAL | OUTRO
 Definições:
   - ORCAMENTO_DE_CONEXAO: carta/documento da distribuidora com valores, prazos, obras e
